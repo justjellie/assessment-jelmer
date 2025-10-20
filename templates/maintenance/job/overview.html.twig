@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Taken overzicht{% endblock %}
+
+{% block body %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 text-center my-1 text-white">
+                <h1>Onderhoudsbeurten overzicht</h1>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6">
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Voertuig</th>
+                                    <th colspan='2'>deadline</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% for job in jobs %}
+                                <tr>
+                                    <td>{{ job.vehicle.name }}</td>
+                                    <td>{{ job.dueDate | date("m - d - Y") }}</td>
+                                    <td>
+                                        <a href="{{ path('maintenance_jobs_show', {'id': job.id}) }}" class="btn btn-primary btn-sm">Bekijken</a>
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="5">Geen beurten gevonden</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+
+                        <a href="{{ path('maintenance_jobs_create') }}"  class="btn btn-primary btn-sm">Beurt aanmaken</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %} 
+
+

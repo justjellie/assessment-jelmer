@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% set page_title = 'Voertuig ' ~ (type == 'create' ? 'aanmaken' : 'wijzigen') %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block body %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 text-center my-1 text-white">
+                <h1>{{ page_title }}</h1>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12">
+                                {{ form_start(form) }}
+                                    <div class="mb-3">
+                                        {{ form_label(form.name) }}
+                                        {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+                                        {{ form_errors(form.name) }}
+                                    </div>
+                                    <div class="mb-3">
+                                        {{ form_label(form.intervalKm) }}
+                                        {{ form_widget(form.intervalKm, {'attr': {'class': 'form-control'}}) }}
+                                        {{ form_errors(form.intervalKm) }}
+                                    </div>
+                                    <div class="mb-3">
+                                        {{ form_label(form.intervalDays) }}
+                                        {{ form_widget(form.intervalDays, {'attr': {'class': 'form-control'}}) }}
+                                        {{ form_errors(form.intervalDays) }}
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">{{ type == 'create' ? 'Aanmaken' : 'Bijwerken' }}</button>
+                                {{ form_end(form) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %} 

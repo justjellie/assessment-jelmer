@@ -1,0 +1,40 @@
+<main class="d-flex flex-nowrap" style="height: 94vh;">
+	<div class="d-flex flex-column flex-shrink-0 p-3 text-bg-dark" style="width: 280px;">
+		<a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+			<span class="fs-4">Assessment - Jelmer</span>
+		</a>
+		<hr>
+		<ul class="nav nav-pills flex-column mb-auto">
+			<li class="nav-item">
+				<a href="{{ path('home') }}" class="nav-link text-white {{ app.request.pathinfo in ['', '/', null] ? 'active' : '' }}">
+					Home
+				</a>
+			</li>
+			<li>
+				<a href="{{ path('dashboard_index') }}" class="nav-link text-white {{ app.request.get('_route') starts with 'dashboard_' ? 'active' : '' }}">
+					Dashboard
+				</a>
+			</li>
+			<li>
+				<a href="{{ path('vehicle_index') }}" class="nav-link text-white {{ app.request.get('_route') starts with 'vehicle_' ? 'active' : '' }}">
+					Voertuigen overzicht
+				</a>
+			</li>
+			<li>
+				<a href="{{ path('maintenance_tasks_index') }}" class="nav-link text-white {{ app.request.get('_route') starts with 'maintenance_tasks_' ? 'active' : '' }}">
+					Onderhoudstypes
+				</a>
+			</li>
+			<li>
+				<a href="{{ path('maintenance_jobs_index') }}" class="nav-link text-white {{ app.request.get('_route') starts with 'maintenance_jobs_' ? 'active' : '' }}">
+					Onderhoudsbeurten
+				</a>
+			</li>
+			<li>
+				<a href="#" class="nav-link text-white disabled">
+					Garages (Under construction)
+				</a>
+			</li>
+		</ul>
+	</div>
+</main>

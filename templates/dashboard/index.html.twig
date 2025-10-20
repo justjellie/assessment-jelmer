@@ -1,0 +1,23 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 text-center my-1 text-white">
+                <h1>Informatie Dashboard</h1>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-4">
+                {% include 'dashboard/widget/vehicle.html.twig' with {'vehicle_data': vehicle_data} %}
+            </div>
+            <div class="col-4">
+                {% include 'dashboard/widget/task.html.twig' with {'task_data': task_data} %}
+            </div>
+            <div class="col-4">
+                {% include 'dashboard/widget/job.html.twig' with {'job_data': job_data} %}
+            </div>
+        </div>
+    </div>
+{% endblock %} 

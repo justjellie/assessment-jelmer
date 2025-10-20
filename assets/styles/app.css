@@ -1,0 +1,7 @@
+body {
+    background-color: var(--cc-primary);
+}
+
+nav {
+    background-color: var(--cc-secondary);
+}

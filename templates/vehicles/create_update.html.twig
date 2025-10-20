@@ -1,0 +1,34 @@
+{% extends "/vehicles/overview.html.twig" %}
+
+{% block page_title %}
+    Voertuig {{ type == 'create' ? 'aanmaken' : 'wijzigen' }}
+{% endblock %}
+
+{% block vehicle_overview_content %}
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    {{ form_start(form) }}
+                        <div class="mb-3">
+                            {{ form_label(form.make) }}
+                            {{ form_widget(form.make, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.make) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form_label(form.model) }}
+                            {{ form_widget(form.model, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.model) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form_label(form.name) }}
+                            {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.name) }}
+                        </div>
+                        <button type="submit" class="btn btn-primary">{{ type == 'create' ? 'Aanmaken' : 'Bijwerken' }}</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

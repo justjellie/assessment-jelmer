@@ -1,0 +1,49 @@
+{% extends "/vehicles/overview.html.twig" %}
+
+{% block page_title %}
+    Voertuig {{ type == 'create' ? 'aanmaken' : 'wijzigen' }}
+{% endblock %}
+
+{% block vehicle_overview_content %}
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    {{ form_start(form) }}
+                        <div class="mb-3">
+                            {# {{ form_label(form.task) }}
+                            {{ form_widget(form.task, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.task) }} #}
+
+                            {{ form_label(form.tasks) }}
+                            <div class="form-control">
+                                {% for choice in form.tasks %}
+                                    <div style="margin-bottom: 5px;">
+                                        {{ form_widget(choice) }}
+                                        {{ form_label(choice) }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            {{ form_label(form.dueDate) }}
+                            {{ form_widget(form.dueDate, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.dueDate) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form_label(form.status) }}
+                            {{ form_widget(form.status, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.status) }}
+                        </div>
+                        <div class="mb-3">
+                            {{ form_label(form.vehicle) }}
+                            {{ form_widget(form.vehicle, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.vehicle) }}
+                        </div>
+                        <button type="submit" class="btn btn-primary">{{ type == 'create' ? 'Aanmaken' : 'Bijwerken' }}</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

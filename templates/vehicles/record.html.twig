@@ -1,0 +1,40 @@
+{% extends "/vehicles/overview.html.twig" %}
+
+{% block vehicle_overview_content %}
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title">{{ vehicle_data.name|striptags }}</h5>
+                <a href="{{ path('vehicle_update', { id: vehicle_data.id }) }}" class="btn btn-primary btn-sm">Wijzigen</a>
+            </div>
+
+            <div class="row">
+                <div class="col-8">
+                    <div class="mb-3">
+                        <img src="https://picsum.photos/2000/1000" style="max-height: 25vh;" class="rounded">
+                    </div>
+
+                    <div>
+                        <h5>Specificaties</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">Make: {{ vehicle_data.make.label() }}</li>
+                            <li class="list-group-item">Model: {{ vehicle_data.model }}</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="mb-3">
+                        <h5>Job overview</h5>
+                        <ul class="list-group list-group-flush">
+                            {% for task in all_maintenance_tasks() %}
+                                <li class="list-group-item">{{task.label}}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %} 
+
+

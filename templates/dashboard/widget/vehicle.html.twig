@@ -1,0 +1,29 @@
+<div class="card">
+    <div class="card-body">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="text-center" colspan="2">Voertuig statistieken</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="p-0">Meest gekozen merk:</td>
+                    <td class="p-0">{{ vehicle_data.mostChosenMake.label | default('Onbekend') }}</td>
+                </tr>
+                <tr>
+                    <td class="p-0">Totaal aantal voertuigen:</td>
+                    <td class="p-0">{{ vehicle_data.totalVehiclesCount }}</td>
+                </tr>
+                <tr>
+                    <td class="p-0">Laatste 10 voertuigen:</td>
+                    <td class="p-0">
+                        {% for vehicle in vehicle_data.lastTenVehicles %}
+                            {{ vehicle.name | capitalize | default('-') }} ({{ vehicle.make.label }} | {{ vehicle.model }})<br>
+                        {% endfor %}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

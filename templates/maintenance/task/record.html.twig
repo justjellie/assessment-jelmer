@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Taken overzicht{% endblock %}
+
+{% block body %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 text-center my-1 text-white">
+                <h1>Onderhoudstype</h1>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <a href="{{ path('maintenance_tasks_index') }}" class="btn btn-primary btn-sm">Terug naar overzicht</a>
+                            <a href="{{ path('maintenance_tasks_update', {'id': task.id}) }}" class="btn btn-primary btn-sm">Taak wijzigen</a>
+                        </div>
+
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <th>Type</th>
+                                    <td>{{ task.name.label }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Uitvoeren per Km</th>
+                                    <td>{{ task.intervalKm }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Uitvoeren per dagen</th>
+                                    <td>{{ task.intervalDays }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %} 
+
+

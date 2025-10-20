@@ -1,0 +1,35 @@
+<div class="card">
+    <div class="card-body text-center">
+        <b>Onderhoudsbeurten</b>
+        <div class="row">
+            
+            <div class="col-4 text-center">
+            
+                <div class="alert alert-secondary" role="alert">
+                    <p class="fs-1 pb-0 mb-2">{{ job_data.totalActiveJobs | default(0) }}</p>
+                    <p>Actief</p>
+                </div>
+            </div>
+            
+            <div class="col-4 text-center">
+                
+                <div class="alert alert-success" role="alert">
+                    <p class="fs-1 pb-0 mb-2">{{ job_data.totalCompletedJobs | default(0) }}</p>
+                    <p>Afgerond</p>
+                </div>
+
+                
+            </div>
+
+            <div class="col-4 ">
+                <div class="alert alert-danger" role="alert">
+                    <p class="fs-1 pb-0 mb-2">{{ job_data.totalCanceledJobs | default(0) }}</p>
+                    <p>Gecanceld</p>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
