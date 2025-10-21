@@ -16,13 +16,13 @@ class TaskRepository extends ServiceEntityRepository
     public function getAvarageIntervalKm(): int
     {
         // TODO: retrieve data from database
-        return rand(50000, 100000);
+        return random_int(50000, 100000);
     }
 
     public function getAvarageIntervalDays(): int
     {
         // TODO: retrieve data from database
-        return rand(100, 300);
+        return random_int(100, 300);
     }
 
 }
